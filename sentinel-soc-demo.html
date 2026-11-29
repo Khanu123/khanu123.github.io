@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
   <title>Sentinel SOC Dashboard Demo | Umar Khan Muhammad</title>
   <style>
     body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #f5f7fb; color: #0f172a; line-height: 1.55; }
@@ -28,6 +29,9 @@
     .medium { color: #b45309; font-weight: 800; }
     footer { text-align: center; padding: 24px; color: #64748b; }
     @media (max-width: 760px) { .metrics { grid-template-columns: 1fr 1fr; } table { font-size: 14px; } }
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .table-scroll table { min-width: 640px; }
+    .table-scroll td:nth-child(-n+4) { white-space: nowrap; }
   </style>
 </head>
 <body>
@@ -50,6 +54,7 @@
         <div class="metric"><span>Critical</span><strong>1</strong></div>
         <div class="metric"><span>Output</span><strong>HTML</strong></div>
       </div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Prioritised cases (scrolls sideways on small screens)">
       <table>
         <thead>
           <tr><th>Priority</th><th>Source IP</th><th>Host</th><th>Severity</th><th>MITRE Context</th><th>Recommended Action</th></tr>
@@ -81,6 +86,7 @@
           </tr>
         </tbody>
       </table>
+      </div>
     </section>
   </main>
   <footer>Sample data only. Built for defensive cybersecurity portfolio demonstration.</footer>

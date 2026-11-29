@@ -3,409 +3,315 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
-  <meta name="description" content="Cybersecurity portfolio for Umar Khan Muhammad: SOC triage, cloud IAM security, phishing analysis, vulnerability prioritisation, and Python security tooling.">
-  <title>Umar Khan Muhammad | Cybersecurity Portfolio</title>
+  <title>Umar Khan Muhammad | Cyber Security Portfolio</title>
+  <meta name="description" content="Cyber Security graduate seeking a junior SOC analyst role. Threat hunting on real attack logs, tested Sigma detections for Splunk and Sentinel, and phishing triage automation.">
+  <link rel="canonical" href="https://khanu123.github.io/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#07111f">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://khanu123.github.io/">
+  <meta property="og:title" content="Umar Khan Muhammad | Cyber Security Portfolio">
+  <meta property="og:description" content="Threat hunting on real attack logs, tested detections for Splunk and Sentinel, and phishing triage automation.">
+  <meta property="og:image" content="https://khanu123.github.io/images/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" as="image" href="images/intro-bg.jpg">
   <style>
     :root {
       --bg: #07111f;
-      --panel: #0f1b2d;
-      --panel2: #12243c;
       --ink: #0f172a;
-      --muted: #5b6778;
+      --muted: #526070;
       --soft: #f5f7fb;
-      --card: #ffffff;
       --line: #dbe4ef;
-      --accent: #0ea5e9;
+      --accent: #38bdf8;
       --accent-dark: #0369a1;
-      --green: #16a34a;
-      --amber: #d97706;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body { margin: 0; font-family: Inter, Arial, Helvetica, sans-serif; background: var(--soft); color: var(--ink); line-height: 1.55; }
+    body { margin: 0; font-family: Inter, "Segoe UI", Arial, Helvetica, sans-serif; background: var(--soft); color: var(--ink); line-height: 1.6; }
     a { color: var(--accent-dark); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
-    header {
-      min-height: 720px;
-      color: white;
-      background:
-        linear-gradient(rgba(7, 17, 31, .82), rgba(7, 17, 31, .9)),
-        url("images/intro-bg.jpg") center/cover no-repeat;
-    }
+    a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+    .skip-link { position: absolute; top: -80px; left: 16px; background: white; padding: 12px; z-index: 10; }
+    .skip-link:focus { top: 12px; }
+
+    header { color: white; background: linear-gradient(rgba(7, 17, 31, .84), rgba(7, 17, 31, .93)), url("images/intro-bg.jpg") center/cover no-repeat var(--bg); }
     nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 0; }
-    nav strong { font-size: 15px; letter-spacing: .03em; }
-    nav .links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; }
+    nav strong { font-size: 15px; letter-spacing: .03em; white-space: nowrap; }
+    nav .links { display: flex; gap: 20px; font-size: 14px; }
     nav a { color: #e0f2fe; }
-    .hero { min-height: 610px; display: grid; grid-template-columns: minmax(0, 1.24fr) minmax(320px, .76fr); gap: 38px; align-items: center; padding: 34px 0 70px; }
-    .eyebrow { color: #7dd3fc; text-transform: uppercase; letter-spacing: .14em; font-size: 12px; font-weight: 800; }
-    h1 { font-size: clamp(40px, 6vw, 70px); line-height: 1.02; margin: 14px 0 18px; letter-spacing: 0; max-width: 830px; }
-    .hero-copy { color: #d6e2f1; font-size: 19px; max-width: 780px; margin: 0; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 8px; padding: 11px 16px; font-weight: 800; border: 1px solid #38bdf8; color: white; }
-    .btn.primary { background: #38bdf8; color: #062032; }
-    .btn.dark { background: rgba(255,255,255,.08); }
-    .hero-card { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); border-radius: 8px; overflow: hidden; box-shadow: 0 24px 70px rgba(0,0,0,.32); }
-    .profile { display: grid; grid-template-columns: 92px 1fr; gap: 16px; align-items: center; padding: 18px; border-bottom: 1px solid rgba(255,255,255,.12); }
-    .profile img { width: 92px; height: 92px; object-fit: cover; border-radius: 8px; border: 2px solid rgba(255,255,255,.28); }
-    .profile h2 { margin: 0 0 4px; color: white; font-size: 20px; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, .75fr); gap: 44px; align-items: center; padding: 40px 0 88px; }
+    .eyebrow { color: #7dd3fc; text-transform: uppercase; letter-spacing: .14em; font-size: 12px; font-weight: 800; margin: 0; }
+    h1 { font-size: clamp(38px, 5.6vw, 64px); line-height: 1.04; margin: 14px 0 20px; }
+    .hero-copy { color: #d6e2f1; font-size: 19px; max-width: 680px; margin: 0; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; min-height: 46px; border-radius: 8px; padding: 11px 18px; font-weight: 700; border: 1px solid var(--accent); color: white; background: rgba(255, 255, 255, .06); }
+    .btn:hover { text-decoration: none; background: rgba(255, 255, 255, .14); }
+    .btn.primary { background: var(--accent); color: #062032; }
+    .btn.primary:hover { background: #7dd3fc; }
+    .hero-card { background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .16); border-radius: 10px; overflow: hidden; }
+    .profile { display: flex; gap: 16px; align-items: center; padding: 18px; border-bottom: 1px solid rgba(255, 255, 255, .12); }
+    .profile img { width: 84px; height: 84px; object-fit: cover; border-radius: 8px; border: 2px solid rgba(255, 255, 255, .28); flex: none; }
     .profile p { margin: 0; color: #cbd5e1; font-size: 14px; }
-    .proof { padding: 18px; }
-    .proof h3 { margin: 0 0 12px; color: white; font-size: 17px; }
-    .proof ul { margin: 0; padding-left: 18px; color: #dbeafe; }
-    .proof li { margin: 8px 0; }
-    main { padding: 44px 0 58px; }
-    section { margin-bottom: 56px; }
-    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 18px; margin-bottom: 18px; }
-    h2 { font-size: 30px; line-height: 1.16; margin: 0; }
-    .lead { color: var(--muted); max-width: 800px; margin: 8px 0 0; }
-    .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: -78px; position: relative; z-index: 2; }
-    .metric { background: white; border: 1px solid var(--line); border-radius: 8px; padding: 18px; box-shadow: 0 18px 45px rgba(15, 23, 42, .09); }
-    .metric strong { display: block; font-size: 30px; color: #0f172a; line-height: 1; }
-    .metric span { color: var(--muted); font-size: 13px; }
-    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 20px; box-shadow: 0 10px 30px rgba(15, 23, 42, .06); }
-    .card.featured { grid-column: span 2; background: linear-gradient(135deg, #ffffff, #eff6ff); border-color: #bfdbfe; }
-    .card h3 { margin: 0 0 8px; font-size: 19px; }
+    .profile .name { color: white; font-weight: 800; font-size: 19px; margin-bottom: 2px; }
+    .proof { margin: 0; padding: 16px 18px 18px 38px; color: #dbeafe; font-size: 15px; }
+    .proof li { margin: 7px 0; }
+    .proof b { color: white; }
+
+    main.wrap { padding-top: 72px; padding-bottom: 40px; }
+    section { margin-bottom: 72px; scroll-margin-top: 16px; }
+    h2 { font-size: 30px; line-height: 1.2; margin: 0; }
+    .lead { color: var(--muted); max-width: 720px; margin: 8px 0 24px; font-size: 17px; }
+    .card { background: white; border: 1px solid var(--line); border-radius: 10px; padding: 22px; min-width: 0; }
+    .card h3 { margin: 0 0 8px; font-size: 20px; }
     .card p { color: var(--muted); margin: 0 0 14px; }
-    .card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 14px; background: #e2e8f0; }
-    .card .links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0; }
-    .tag { background: #e0f2fe; color: #075985; padding: 4px 8px; border-radius: 999px; font-size: 12px; font-weight: 800; }
-    .tag.green { background: #dcfce7; color: #166534; }
-    .tag.amber { background: #fef3c7; color: #92400e; }
-    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    .report { background: #0f172a; color: #e5edf8; border-radius: 8px; padding: 18px; border: 1px solid #20304d; overflow: hidden; }
-    .report h3 { color: white; margin: 0 0 12px; }
-    .report table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    .report th, .report td { padding: 8px; border-bottom: 1px solid #263856; text-align: left; }
-    .report th { color: #93c5fd; font-weight: 800; }
-    .callout { background: #ecfeff; border: 1px solid #bae6fd; border-left: 5px solid var(--accent); border-radius: 8px; padding: 18px; }
-    .callout h3 { margin-top: 0; }
-    .skills { display: flex; flex-wrap: wrap; gap: 10px; }
-    .skill { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; font-weight: 800; font-size: 14px; }
-    .timeline { border-left: 3px solid #bae6fd; padding-left: 18px; }
-    .timeline article { margin-bottom: 18px; }
-    .timeline h3 { margin: 0 0 4px; font-size: 17px; }
+    .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .projects .card { display: flex; flex-direction: column; }
+    .projects img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 16px; background: #eef3f9; }
+    .new { display: inline-block; background: #dcfce7; color: #166534; font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 999px; margin-left: 6px; vertical-align: 3px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 18px; padding: 0; list-style: none; }
+    .tags li { background: #e0f2fe; color: #075985; padding: 3px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 700; }
+    .card-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
+    .card-links a { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 14px; border-radius: 8px; font-weight: 700; font-size: 15px; }
+    .card-links .main { background: var(--ink); color: white; }
+    .card-links .sub { border: 1px solid var(--line); color: var(--ink); }
+    .card-links a:hover { text-decoration: none; opacity: .9; }
+
+    details.more { margin-top: 20px; background: white; border: 1px solid var(--line); border-radius: 10px; }
+    details.more summary { cursor: pointer; font-weight: 800; font-size: 17px; padding: 18px 22px; }
+    .more-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; padding: 0 22px 10px; }
+    .more-grid article { padding: 14px 0; border-top: 1px solid var(--line); }
+    .more-grid h3 { margin: 0 0 4px; font-size: 16px; }
+    .more-grid p { margin: 0; color: var(--muted); font-size: 15px; }
+
+    .skills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .skills h3 { font-size: 17px; }
+    .skills p { font-size: 15px; }
+
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+    .timeline { border-left: 3px solid #bae6fd; padding-left: 20px; margin-top: 20px; }
+    .timeline article { margin-bottom: 20px; }
+    .timeline h3 { margin: 0; font-size: 17px; }
+    .timeline .when { color: var(--accent-dark); font-size: 14px; font-weight: 700; margin: 2px 0 4px; }
     .timeline p { margin: 0; color: var(--muted); }
-    footer { background: var(--bg); color: #cbd5e1; padding: 28px 0; text-align: center; }
-    footer a { color: #7dd3fc; }
-    @media (max-width: 940px) {
-      .hero, .split { grid-template-columns: 1fr; }
-      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .card.featured { grid-column: span 2; }
-      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: -44px; }
-      header { min-height: auto; }
+    details.courses summary { cursor: pointer; font-weight: 700; color: var(--accent-dark); }
+    details.courses ul { color: var(--muted); padding-left: 20px; }
+    details.courses li { margin: 6px 0; }
+
+    .contact { background: var(--bg); color: #dbeafe; border-radius: 12px; padding: 36px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center; }
+    .contact h2 { color: white; }
+    .contact p { margin: 10px 0 0; }
+    .contact ul { list-style: none; margin: 0; padding: 0; }
+    .contact li { padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, .12); }
+    .contact li:last-child { border-bottom: 0; }
+    .contact a { color: #7dd3fc; font-weight: 700; }
+    .contact span { display: block; font-size: 13px; color: #94a3b8; }
+    footer { color: var(--muted); padding: 8px 0 40px; text-align: center; font-size: 14px; }
+
+    @media (max-width: 960px) {
+      .hero, .two, .contact { grid-template-columns: 1fr; }
+      .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero { padding-bottom: 64px; }
     }
-    @media (max-width: 640px) {
-      nav { align-items: flex-start; flex-direction: column; }
-      .grid, .metrics { grid-template-columns: 1fr; }
-      .card.featured { grid-column: span 1; }
-      .hero { padding-top: 24px; }
-      .profile { grid-template-columns: 1fr; }
-      .profile img { width: 110px; height: 110px; }
+    @media (max-width: 700px) {
+      nav { flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px 0 4px; }
+      nav .links { gap: 16px; overflow-x: auto; max-width: 100%; white-space: nowrap; padding-bottom: 4px; }
+      .projects, .more-grid, .skills { grid-template-columns: 1fr; }
+      .hero { padding-top: 20px; gap: 32px; }
+      .hero-copy { font-size: 17px; }
+      main.wrap { padding-top: 48px; }
+      section { margin-bottom: 56px; }
+      .contact { padding: 26px 22px; }
     }
-  
-.selected-grid { margin-top:24px; align-items:start; }
-.card { min-width:0; }
-.selected-grid .card img { object-fit:contain; }
-.limit { border-left:3px solid #7dd3fc; padding-left:12px; font-size:14px; }
-details { background:white; border:1px solid var(--line); border-radius:8px; padding:20px; }
-summary { cursor:pointer; font-weight:800; font-size:18px; }
-details[open] > summary { margin-bottom:20px; }
-.development { margin-top:20px; }
-.development summary { font-size:16px; }
-a:focus-visible, summary:focus-visible { outline:3px solid #0ea5e9; outline-offset:4px; }
-.skip-link { position:absolute; top:-80px; left:16px; background:white; padding:12px; z-index:10; }
-.skip-link:focus { top:12px; }
-.card .links a { padding:5px 0; }
-@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
-</style>
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-  <header>
-    <div class="wrap">
-      <nav>
-        <strong>Umar Khan Muhammad</strong>
-        <div class="links">
-          <a href="#projects">Projects</a>
-          <a href="#reports">Reports</a>
-          <a href="#skills">Skills</a>
-          <a href="#experience">Experience</a>
-          <a href="#contact">Contact</a>
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <strong>Umar Khan Muhammad</strong>
+      <div class="links">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Cyber Security Graduate · SOC · Detection Engineering</p>
+        <h1>Cyber Security graduate seeking a junior SOC analyst role.</h1>
+        <p class="hero-copy">BSc Cyber Security (2:1) with penetration-testing experience, based in Crawley. I investigate real recorded attacks, write detection rules that are tested before they ship, and automate the routine parts of SOC work in Python.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">See my work</a>
+          <a class="btn" href="assets/Umar_Khan_Cyber_Security_CV_Updated.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
+          <a class="btn" href="https://www.linkedin.com/in/umar-khan-muhammad-0200b524a/" target="_blank" rel="noopener">LinkedIn</a>
         </div>
-      </nav>
-      <div class="hero">
-        <div>
-          <div class="eyebrow">Cyber Security Graduate | SOC | Python Security Tooling</div>
-          <h1>Cyber Security graduate seeking a junior SOC analyst role.</h1>
-          <p class="hero-copy">Based in Crawley / London, with penetration-testing experience and a BSc Cyber Security (2:1). My projects explore alert triage, detection logic, and Python automation using documented lab data.</p>
-          <div class="actions">
-<a class="btn primary" href="#projects">View selected work</a>
-<a class="btn dark" href="assets/Umar_Khan_Cyber_Security_CV_Updated.pdf" target="_blank" rel="noopener noreferrer">Download CV</a>
-<a class="btn dark" href="https://www.linkedin.com/in/umar-khan-muhammad-0200b524a/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-</div>
+      </div>
+      <aside class="hero-card" aria-label="At a glance">
+        <div class="profile">
+          <img src="images/profile-pic.jpg" alt="Photo of Umar Khan Muhammad" width="84" height="84">
+          <div>
+            <p class="name">Umar Khan Muhammad</p>
+            <p>BSc Cyber Security, 2:1<br>Crawley / London · open to junior SOC roles</p>
+          </div>
         </div>
-        <aside class="hero-card">
-          <div class="profile">
-            <img src="images/profile-pic.jpg" alt="Umar Khan Muhammad profile photo">
-            <div>
-              <h2>Umar Khan Muhammad</h2>
-              <p>BSc Cyber Security, 2:1<br>Junior SOC / Cyber Security candidate</p>
-            </div>
-          </div>
-          <div class="proof">
-            <h3>At a glance</h3>
-            <ul>
-              <li>Three selected projects with source and reports</li>
-              <li>Synthetic and sanitised datasets with documented limits</li>
-              <li>UK settled status; no sponsorship required</li>
-              <li>Hands-on vulnerability assessment experience</li>
-            </ul>
-          </div>
-        </aside>
+        <ul class="proof">
+          <li><b>4 investigations</b> of real recorded attack logs, written up as incident reports</li>
+          <li><b>9 detection rules</b> tested against real attacks, converted to Splunk and KQL</li>
+          <li><b>Phishing triage tool</b> with VirusTotal, AbuseIPDB and URLhaus</li>
+          <li>UK settled status · no sponsorship needed</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section id="projects" aria-labelledby="projects-h">
+    <h2 id="projects-h">Selected work</h2>
+    <p class="lead">Four projects that show the day-to-day of a SOC analyst: investigating an alert, detecting the attack next time, and triaging reported phishing.</p>
+    <div class="projects">
+      <article class="card">
+        <img src="images/projects/threat-hunting-case-files.jpg" alt="Table of the four investigated cases with their ATT&amp;CK techniques and severity" width="1455" height="818" loading="lazy">
+        <h3>Threat-Hunting Case Files <span class="new">New</span></h3>
+        <p>Four investigations of real attack logs recorded in a lab domain: LSASS credential dumping, Empire persistence, a scheduled task planted on another PC, and the Event Log service being switched off. Each ends in an incident report with a timeline, ATT&amp;CK mapping, Splunk/KQL hunts and response steps.</p>
+        <ul class="tags"><li>Threat hunting</li><li>Sysmon</li><li>MITRE ATT&amp;CK</li><li>Incident reports</li></ul>
+        <div class="card-links">
+          <a class="main" href="https://github.com/Khanu123/threat-hunting-case-files/blob/main/cases/02-runkey-persistence-empire/report.md" target="_blank" rel="noopener">Read a case report</a>
+          <a class="sub" href="https://github.com/Khanu123/threat-hunting-case-files" target="_blank" rel="noopener">View project</a>
+        </div>
+      </article>
+      <article class="card">
+        <img src="images/projects/sigma-detection-pipeline.jpg" alt="Matrix showing each Sigma rule firing only on its own attack recording" width="1455" height="818" loading="lazy">
+        <h3>Sigma Detection Pipeline <span class="new">New</span></h3>
+        <p>Nine detection rules written as code, tested against real attack data and against normal activity that must not alert. Every change is checked automatically and converted to Splunk SPL and Microsoft KQL.</p>
+        <ul class="tags"><li>Sigma</li><li>Splunk SPL</li><li>KQL</li><li>Detection as code</li></ul>
+        <div class="card-links">
+          <a class="main" href="https://github.com/Khanu123/sigma-detection-pipeline/blob/main/docs/coverage.md" target="_blank" rel="noopener">See the rules</a>
+          <a class="sub" href="https://github.com/Khanu123/sigma-detection-pipeline" target="_blank" rel="noopener">View project</a>
+        </div>
+      </article>
+      <article class="card">
+        <img src="images/projects/phishing-triage-automation.jpg" alt="Phishing triage ticket showing a Malicious verdict and the evidence behind each point of the score" width="1455" height="818" loading="lazy">
+        <h3>Phishing Triage Automation <span class="new">New</span></h3>
+        <p>Takes a reported email, pulls out the links, IPs and attachments, checks them with VirusTotal, AbuseIPDB and URLhaus, and writes a ready-to-paste ticket. Every point of the risk score comes with its evidence.</p>
+        <ul class="tags"><li>Phishing</li><li>Threat intel</li><li>Python</li><li>SOAR</li></ul>
+        <div class="card-links">
+          <a class="main" href="https://github.com/Khanu123/phishing-triage-automation/blob/main/docs/example-tickets/invoice-attachment.md" target="_blank" rel="noopener">See an example ticket</a>
+          <a class="sub" href="https://github.com/Khanu123/phishing-triage-automation" target="_blank" rel="noopener">View project</a>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://raw.githubusercontent.com/Khanu123/sentinel-soc-dashboard/main/docs/screenshots/report-preview.png" alt="Sentinel SOC Dashboard report with prioritised alert cases" width="1455" height="818" loading="lazy">
+        <h3>Sentinel SOC Dashboard</h3>
+        <p>Groups raw alerts into prioritised cases with ATT&amp;CK context and a written report. The walkthrough shows three cases where the score alone gives the wrong answer, and how the evidence changes the decision.</p>
+        <ul class="tags"><li>Alert triage</li><li>Python</li><li>MITRE ATT&amp;CK</li><li>34 tests</li></ul>
+        <div class="card-links">
+          <a class="main" href="investigations.html">Investigation walkthrough</a>
+          <a class="sub" href="https://github.com/Khanu123/sentinel-soc-dashboard" target="_blank" rel="noopener">View project</a>
+        </div>
+      </article>
+    </div>
+
+    <details class="more">
+      <summary>More projects: detection labs, cloud security and DevOps (10)</summary>
+      <div class="more-grid">
+        <article><h3><a href="https://github.com/Khanu123/splunk-detection-lab" target="_blank" rel="noopener">Splunk Detection Lab</a></h3><p>SPL detections for brute force, password spraying and unusual privileged logins, with an analyst playbook.</p></article>
+        <article><h3><a href="https://github.com/Khanu123/microsoft-sentinel-siem-lab" target="_blank" rel="noopener">Microsoft Sentinel SIEM Lab</a></h3><p>KQL analytics, sample logs and an incident triage playbook for common SOC detections.</p></article>
+        <article><h3><a href="https://github.com/Khanu123/insider-threat-detection-final-project" target="_blank" rel="noopener">Insider Threat Detection (final-year project)</a></h3><p>Isolation Forest and Random Forest on user activity, with a sample analyst report and ethics notes.</p></article>
+        <article><h3><a href="https://github.com/Khanu123/devops-deployment-lab" target="_blank" rel="noopener">DevOps Deployment Lab</a></h3><p>Containerised SOC dashboard with Docker, GitHub Actions, Terraform for AWS and tested recovery drills.</p></article>
+        <article><h3><a href="https://github.com/Khanu123/phishing-email-analyzer" target="_blank" rel="noopener">Phishing Email Analyzer</a></h3><p>Checks .eml files for suspicious links, failed authentication, sender mismatch and risky attachments.</p></article>
+        <article><h3><a href="https://github.com/Khanu123/azure-security-posture-reviewer" target="_blank" rel="noopener">Azure Security Posture Reviewer</a></h3><p>Reviews Azure storage, NSGs, Key Vault and public IP exposure, with remediation guidance.</p></article>
+        <article><h3><a href="https://github.com/Khanu123/cloud-iam-risk-analyzer" target="_blank" rel="noopener">Cloud IAM Risk Analyzer</a></h3><p>Flags risky AWS IAM policies: wildcards, PassRole, public principals and missing MFA conditions.</p></article>
+        <article><h3><a href="https://github.com/Khanu123/vuln-intel-prioritizer" target="_blank" rel="noopener">Vulnerability Intelligence Prioritizer</a></h3><p>Ranks CVEs by CVSS, known exploitation, exposure and asset criticality, and sets fix deadlines.</p></article>
+        <article><h3><a href="https://github.com/Khanu123/web-security-posture-auditor" target="_blank" rel="noopener">Web Security Posture Auditor</a></h3><p>Passive check of HTTPS and security headers such as HSTS, CSP and X-Frame-Options.</p></article>
+        <article><h3><a href="https://github.com/Khanu123/security-research-notes" target="_blank" rel="noopener">Security Research Notes</a></h3><p>Notes on OWASP Top 10, Windows event logs, phishing analysis, Sigma and YARA basics, and cloud IAM.</p></article>
+      </div>
+    </details>
+  </section>
+
+  <section id="skills" aria-labelledby="skills-h">
+    <h2 id="skills-h">Skills, with the proof</h2>
+    <p class="lead">Each skill links to work you can open and check.</p>
+    <div class="skills">
+      <article class="card"><h3>Investigation</h3><p>Reading Sysmon and Windows Security logs, building a timeline, ruling out noise, writing it up.</p><a href="https://github.com/Khanu123/threat-hunting-case-files/blob/main/cases/03-remote-scheduled-task/report.md" target="_blank" rel="noopener">Case 03 report →</a></article>
+      <article class="card"><h3>Detection engineering</h3><p>Sigma, Splunk SPL and KQL, tuned against false positives and evasion tricks.</p><a href="https://github.com/Khanu123/sigma-detection-pipeline/tree/main/rules" target="_blank" rel="noopener">Detection rules →</a></article>
+      <article class="card"><h3>Python automation</h3><p>Parsing, threat-intel APIs, caching and rate limits, with tests that run on every change.</p><a href="https://github.com/Khanu123/phishing-triage-automation/tree/main/triage" target="_blank" rel="noopener">Triage code →</a></article>
+      <article class="card"><h3>Vulnerability assessment</h3><p>Nmap and web scanning, HTTP security headers, severity rating and remediation reports.</p><a href="https://github.com/Khanu123/web-security-posture-auditor" target="_blank" rel="noopener">Header auditor →</a></article>
+    </div>
+  </section>
+
+  <section id="experience" class="two" aria-label="Experience and certificates">
+    <div>
+      <h2>Experience</h2>
+      <div class="timeline">
+        <article>
+          <h3>Passenger Assistant · Wilson James, Gatwick Airport</h3>
+          <p class="when">Jul 2026 – present</p>
+          <p>Supporting passengers with disabilities and reduced mobility in a fast-paced, safety-critical airport environment, working closely with airline and airport teams.</p>
+        </article>
+        <article>
+          <h3>Penetration Tester · ITservicehub, Crawley</h3>
+          <p class="when">Dec 2025 – May 2026</p>
+          <p>Authorised network and web-application vulnerability assessments. Reviewed 20 security alerts, filtered out false positives, and wrote reports with severity ratings and prioritised fixes.</p>
+        </article>
+        <article>
+          <h3>BSc (Hons) Cyber Security · Anglia Ruskin University</h3>
+          <p class="when">Sep 2022 – Apr 2025 · 2:1</p>
+          <p>Ethical hacking, digital forensics, penetration testing and AWS secure deployment. Final-year project on machine-learning insider-threat detection.</p>
+        </article>
       </div>
     </div>
-  </header>
-
-  <main id="main" class="wrap">
-    
-
-    <section id="projects">
-<h2>Selected work</h2><p class="lead">Three projects to start with: the task, the output, and the limits of the available evidence.</p>
-<div class="grid selected-grid"><article class="card">
-          <img src="https://raw.githubusercontent.com/Khanu123/sentinel-soc-dashboard/main/docs/screenshots/report-preview.png" alt="Sentinel SOC Dashboard report preview">
-          <h3>Sentinel SOC Dashboard</h3>
-          <p><strong>Output:</strong> The eight-alert introduction produces five cases. An extended 1,014-alert synthetic exercise checks daily sessions, shuffled input, incomplete identities, and scanner context.</p><p><strong>Decision and tradeoff:</strong> Grouping by source IP and host now uses fixed 30-minute windows. This separates daily sessions, while long-running incidents can still cross a window boundary.</p><p class="limit"><strong>Scope:</strong> A Python demonstration using supplied alerts, with no live Microsoft Sentinel connection. Priority scores and ATT&amp;CK mappings are review heuristics.</p>
-          <div class="tags"><span class="tag">SOC Analyst</span><span class="tag">Python</span><span class="tag">MITRE ATT&CK</span><span class="tag green">Tests + CI</span></div>
-          <div class="links">
-            <a href="https://github.com/Khanu123/sentinel-soc-dashboard" target="_blank" rel="noreferrer">Repository</a>
-            <a href="https://github.com/Khanu123/sentinel-soc-dashboard/blob/main/docs/examples/example_soc_report.md" target="_blank" rel="noreferrer">Sample report</a>
-            <a href="https://github.com/Khanu123/sentinel-soc-dashboard/blob/main/docs/how-i-built-soc-alert-triage-tool.md" target="_blank" rel="noreferrer">Writeup</a>
-            <a href="sentinel-soc-demo.html">Demo report</a><a href="https://github.com/Khanu123/sentinel-soc-dashboard/blob/main/docs/validation/investigation.md" target="_blank" rel="noopener noreferrer">Investigation exercise</a><a href="https://github.com/Khanu123/sentinel-soc-dashboard/blob/main/docs/validation/extended-results.json" target="_blank" rel="noopener noreferrer">Validation results</a>
-          </div>
+    <div>
+      <h2>Certificates</h2>
+      <div class="timeline">
+        <article>
+          <h3>Google Cybersecurity Professional Certificate</h3>
+          <p>Security foundations, Linux, SQL, detection and response, Python. <a href="https://coursera.org/verify/professional-cert/MGEFGHD22PJS" target="_blank" rel="noopener">Verify</a></p>
         </article>
-<article class="card">
-          <img src="images/projects/splunk-detection-lab.png" alt="Splunk Detection Lab generated report preview">
-          <h3>Splunk Detection Lab</h3>
-          <p><strong>Output:</strong> Three SPL detections for brute force, password spraying, and unusual privileged login, with synthetic logs and local Python checks.</p><p><strong>Analyst judgement:</strong> Review service-account retries, approved testing, and change tickets before escalating authentication failures.</p><p class="limit"><strong>Scope:</strong> Linked evidence covers SPL source and Python validation. It does not establish successful execution inside Splunk.</p>
-          <div class="tags"><span class="tag">Splunk</span><span class="tag">SOC Analyst</span><span class="tag">SPL</span><span class="tag green">Tests</span></div>
-          <div class="links">
-            <a href="https://github.com/Khanu123/splunk-detection-lab" target="_blank" rel="noreferrer">Repository</a>
-            <a href="https://github.com/Khanu123/splunk-detection-lab/blob/main/docs/screenshots/report-preview.png" target="_blank" rel="noreferrer">Screenshot</a>
-            <a href="https://github.com/Khanu123/splunk-detection-lab/blob/main/docs/analyst-playbook.md" target="_blank" rel="noreferrer">Analyst playbook</a>
-            <a href="https://github.com/Khanu123/splunk-detection-lab/tree/main/spl" target="_blank" rel="noreferrer">SPL detections</a>
-          </div>
+        <article>
+          <h3>Microsoft Cybersecurity Analyst Professional Certificate</h3>
+          <p>Networking, cloud security, Microsoft security tools and compliance. <a href="https://coursera.org/verify/professional-cert/TRVDNZ7C85RY" target="_blank" rel="noopener">Verify</a></p>
         </article>
-<article class="card">
-          <img src="images/projects/insider-threat-detection-final-project.png" alt="Insider Threat Detection Final Project anomaly detection preview">
-          <h3>Insider Threat Detection Final Project</h3>
-          <p><strong>Output:</strong> A university project exploring user activity with Isolation Forest and Random Forest, with plots and an example analyst report.</p><p><strong>Interpretation:</strong> An anomalous session needs investigation. A model score does not establish malicious intent.</p><p class="limit"><strong>Scope:</strong> The public version uses a small sanitised sample. It does not establish detection accuracy on real employee activity.</p>
-          <div class="tags"><span class="tag amber">Final Year Project</span><span class="tag">Machine Learning</span><span class="tag">Insider Threat</span><span class="tag">Python</span><span class="tag">SOC</span></div>
-          <div class="links">
-            <a href="https://github.com/Khanu123/insider-threat-detection-final-project" target="_blank" rel="noreferrer">Repository</a>
-            <a href="https://github.com/Khanu123/insider-threat-detection-final-project/blob/main/docs/screenshots/anomaly_plot.png" target="_blank" rel="noreferrer">Screenshot</a>
-            <a href="https://github.com/Khanu123/insider-threat-detection-final-project/blob/main/docs/SAMPLE_ANALYST_REPORT.md" target="_blank" rel="noreferrer">Analyst report</a>
-            <a href="https://github.com/Khanu123/insider-threat-detection-final-project/blob/main/docs/ETHICS_AND_LIMITATIONS.md" target="_blank" rel="noreferrer">Ethics notes</a>
-          </div>
-        </article></div></section>
-<section id="more-projects"><details><summary>More projects: cloud security, DevOps, and analysis tools</summary>
-<p class="lead">Supporting labs and learning projects. Each repository describes its deployment and validation status.</p>
-<div class="grid"><article class="card" id="devops-deployment-lab">
-          <h3>DevOps Deployment Lab</h3>
-          <p>Containerised SOC dashboard with Docker, GitHub Actions CI/CD, Terraform AWS infrastructure, health checks, monitoring configuration, and tested recovery drills. Verified locally and in CI; live AWS deployment is pending.</p>
-          <div class="tags"><span class="tag">DevOps</span><span class="tag">DevSecOps</span><span class="tag">Docker</span><span class="tag">Terraform</span><span class="tag">AWS</span><span class="tag green">Tests + CI</span></div>
-          <div class="links">
-            <a href="https://github.com/Khanu123/devops-deployment-lab" target="_blank" rel="noreferrer">Repository</a>
-            <a href="images/projects/devops-deployment-lab.png" target="_blank" rel="noreferrer">Screenshot</a>
-            <a href="https://github.com/Khanu123/devops-deployment-lab/actions/workflows/ci.yml" target="_blank" rel="noreferrer">CI checks</a>
-            <a href="https://github.com/Khanu123/devops-deployment-lab/blob/main/docs/case-study.md" target="_blank" rel="noreferrer">Case study</a>
-          </div>
-        </article>
-<article class="card">
-          <h3>Microsoft Sentinel SIEM Lab</h3>
-          <p>KQL analytics, Sentinel-style sample logs, analytic rule metadata, incident triage notes, and tests for common SOC detections.</p>
-          <div class="tags"><span class="tag">Microsoft Sentinel</span><span class="tag">KQL</span><span class="tag">MITRE ATT&CK</span></div>
-          <div class="links">
-            <a href="https://github.com/Khanu123/microsoft-sentinel-siem-lab" target="_blank" rel="noreferrer">Repository</a>
-            <a href="https://github.com/Khanu123/microsoft-sentinel-siem-lab/blob/main/docs/screenshots/report-preview.png" target="_blank" rel="noreferrer">Screenshot</a>
-            <a href="https://github.com/Khanu123/microsoft-sentinel-siem-lab/tree/main/kql" target="_blank" rel="noreferrer">KQL detections</a>
-            <a href="https://github.com/Khanu123/microsoft-sentinel-siem-lab/blob/main/docs/incident-triage-playbook.md" target="_blank" rel="noreferrer">Triage playbook</a>
-          </div>
-        </article>
-<article class="card">
-          <h3>Azure Security Posture Reviewer</h3>
-          <p>Cloud security review tool for Azure storage, NSGs, Key Vault, and public IP exposure, with remediation guidance and unit tests.</p>
-          <div class="tags"><span class="tag">Azure</span><span class="tag">Cloud Security</span><span class="tag">Python</span></div>
-          <div class="links">
-            <a href="https://github.com/Khanu123/azure-security-posture-reviewer" target="_blank" rel="noreferrer">Repository</a>
-            <a href="https://github.com/Khanu123/azure-security-posture-reviewer/blob/main/docs/screenshots/report-preview.png" target="_blank" rel="noreferrer">Screenshot</a>
-            <a href="https://github.com/Khanu123/azure-security-posture-reviewer/blob/main/reports/example_findings.md" target="_blank" rel="noreferrer">Example report</a>
-            <a href="https://github.com/Khanu123/azure-security-posture-reviewer/blob/main/docs/remediation-guide.md" target="_blank" rel="noreferrer">Remediation guide</a>
-          </div>
-        </article>
-<article class="card">
-          <h3>Cloud IAM Risk Analyzer</h3>
-          <p>Reviews AWS IAM policy JSON for wildcard permissions, risky PassRole, public principals, missing MFA conditions, and broad resource scope.</p>
-          <div class="tags"><span class="tag">Cloud Security</span><span class="tag">AWS IAM</span><span class="tag">Python</span></div>
-          <div class="links">
-            <a href="https://github.com/Khanu123/cloud-iam-risk-analyzer" target="_blank" rel="noreferrer">Repository</a>
-            <a href="https://github.com/Khanu123/cloud-iam-risk-analyzer/blob/main/docs/screenshots/report-preview.png" target="_blank" rel="noreferrer">Screenshot</a>
-          </div>
-        </article>
-<article class="card">
-          <h3>Phishing Email Analyzer</h3>
-          <p>Parses .eml files for suspicious URLs, authentication failures, sender mismatch, urgency language, attachments, and risk labels.</p>
-          <div class="tags"><span class="tag">SOC Analyst</span><span class="tag">Email Security</span><span class="tag">Python</span></div>
-          <div class="links">
-            <a href="https://github.com/Khanu123/phishing-email-analyzer" target="_blank" rel="noreferrer">Repository</a>
-            <a href="https://github.com/Khanu123/phishing-email-analyzer/blob/main/docs/screenshots/report-preview.png" target="_blank" rel="noreferrer">Screenshot</a>
-          </div>
-        </article>
-<article class="card">
-          <h3>Vulnerability Intelligence Prioritizer</h3>
-          <p>Ranks CVEs using CVSS, known exploitation, internet exposure, and asset criticality, then assigns remediation SLAs.</p>
-          <div class="tags"><span class="tag">Vulnerability Management</span><span class="tag">Risk Scoring</span><span class="tag">Python</span></div>
-          <div class="links">
-            <a href="https://github.com/Khanu123/vuln-intel-prioritizer" target="_blank" rel="noreferrer">Repository</a>
-            <a href="https://github.com/Khanu123/vuln-intel-prioritizer/blob/main/docs/screenshots/report-preview.png" target="_blank" rel="noreferrer">Screenshot</a>
-          </div>
-        </article>
-<article class="card">
-          <h3>Web Security Posture Auditor</h3>
-          <p>Passively audits HTTPS and common security headers including HSTS, CSP, X-Frame-Options, and Referrer-Policy.</p>
-          <div class="tags"><span class="tag">AppSec</span><span class="tag">Security Headers</span><span class="tag">Python</span></div>
-          <div class="links">
-            <a href="https://github.com/Khanu123/web-security-posture-auditor" target="_blank" rel="noreferrer">Repository</a>
-            <a href="https://github.com/Khanu123/web-security-posture-auditor/blob/main/docs/screenshots/report-preview.png" target="_blank" rel="noreferrer">Screenshot</a>
-          </div>
-        </article>
-<article class="card">
-          <h3>Security Research Notes</h3>
-          <p>Defensive notes covering OWASP Top 10, phishing analysis, Windows event logs, Splunk/Sigma/YARA basics, cloud IAM risk, and vulnerability management.</p>
-          <div class="tags"><span class="tag green">Active Learning</span><span class="tag">SOC</span><span class="tag">AppSec</span><span class="tag">Cloud Security</span></div>
-          <div class="links">
-            <a href="https://github.com/Khanu123/security-research-notes" target="_blank" rel="noreferrer">Repository</a>
-            <a href="https://github.com/Khanu123/security-research-notes/blob/main/docs/screenshots/report-preview.png" target="_blank" rel="noreferrer">Screenshot</a>
-            <a href="https://github.com/Khanu123/security-research-notes/blob/main/ROADMAP.md" target="_blank" rel="noreferrer">Roadmap</a>
-          </div>
-        </article></div></details></section>
-<section id="about" class="split">
-<article class="card"><h2>About me</h2><p>I graduated from Anglia Ruskin University with a 2:1 in Cyber Security. My penetration-testing training contract involved vulnerability assessment, alert review, and remediation reporting.</p><p>I am seeking a junior SOC or cyber security analyst role where I can develop investigation skills and contribute Python automation. Reports, source code, and lab instructions are linked throughout this portfolio.</p></article>
-<article class="card"><h2>Next validation steps</h2><p><strong>Detection labs:</strong> Document SPL and KQL execution in the target platforms, including ingestion settings, query results, and false-positive tuning.</p><p><strong>Triage tool:</strong> The 1,014-alert exercise and 34 unit tests now cover bounded grouping and incomplete identities. Input validation and exact-event deduplication are now covered; next is richer correlation and live telemetry.</p><p><strong>Cloud lab:</strong> Complete and document an authorised AWS deployment and teardown. Current DevOps evidence covers local and CI validation.</p></article></section>
-<section id="investigation" class="callout">
-<h2>Three cases. Three different review decisions.</h2>
-<p>A suspicious login sequence needs escalation. An approved scanner needs scoped verification. An encoded command with missing context stays unresolved. These authored synthetic exercises show the evidence behind each decision.</p>
-<p><strong>Input quality:</strong> 15 rows become 11 accepted alerts, one removed duplicate, and three diagnosed rejections. Strict mode rejects invalid input; partial loading requires explicit opt-in.</p>
-<p><strong>Validation:</strong> 34 unit tests, two exercises with 10 checks each, and a verified clean package install. The larger exercise covers 1,014 synthetic alerts.</p>
-<p><a class="evidence-link" href="investigations.html">Follow the investigation walkthrough &rarr;</a> &middot; <a href="https://github.com/Khanu123/sentinel-soc-dashboard/blob/main/docs/validation/scenario-results.json" target="_blank" rel="noopener noreferrer">Inspect generated results</a></p>
-</section>
-<section id="reports" class="split">
-      <article class="report">
-        <h3>Synthetic SOC report preview</h3>
-        <p>Illustrative lab priorities and response targets; these are configured heuristics, not measured risk probabilities or operational SLAs.</p><table>
-          <thead><tr><th>Priority</th><th>SLA</th><th>Host</th><th>MITRE</th></tr></thead>
-          <tbody>
-            <tr><td>100</td><td>Immediate</td><td>web-01</td><td>T1110, T1078</td></tr>
-            <tr><td>88</td><td>4 hours</td><td>win-07</td><td>T1059</td></tr>
-            <tr><td>33</td><td>Monitor</td><td>portal-01</td><td>T1595</td></tr>
-          </tbody>
-        </table>
-      </article>
-      <article class="callout">
-        <h3>Featured Writeup</h3>
-        <p><strong>How I Built a SOC Alert Triage Tool</strong></p>
-        <p>A readable case study covering the problem, design choices, scoring model, what I learned, and how I would improve it in production.</p>
-        <a href="https://github.com/Khanu123/sentinel-soc-dashboard/blob/main/docs/how-i-built-soc-alert-triage-tool.md" target="_blank" rel="noreferrer">Read the writeup</a>
-      </article>
-    </section>
-
-    <section id="skills">
-<h2>Skills, linked to work</h2>
-<p class="lead">Review the implementation and outputs behind each skill.</p>
-<div class="grid selected-grid">
-<article class="card"><h3>Investigation</h3><p>False-positive review, competing hypotheses, and evidence gaps.</p><a href="investigations.html">Review three case decisions</a></article>
-<article class="card"><h3>Python and testing</h3><p>Row validation, UTC normalisation, duplicate handling, and 34 unit tests.</p><a href="https://github.com/Khanu123/sentinel-soc-dashboard/blob/main/tests/test_ingestion.py" target="_blank" rel="noopener noreferrer">Inspect input-quality tests</a></article>
-<article class="card"><h3>Detection logic</h3><p>Authentication detections expressed as SPL and KQL source.</p><a href="https://github.com/Khanu123/splunk-detection-lab/tree/main/spl" target="_blank" rel="noopener noreferrer">SPL</a> &middot; <a href="https://github.com/Khanu123/microsoft-sentinel-siem-lab/tree/main/kql" target="_blank" rel="noopener noreferrer">KQL</a></article>
-</div></section>
-
-    <section id="experience" class="split">
-      <div>
-        <h2>Experience</h2>
-        <div class="timeline">
-          <article>
-            <h3>Penetration Tester - ITservicehub</h3>
-            <p>Training contract focused on live vulnerability scanning, alert analysis, false-positive review, HTTP security headers, and stakeholder-ready reporting.</p>
-          </article>
-          <article>
-            <h3>BSc Cyber Security - Anglia Ruskin University</h3>
-            <p>Graduated with 2:1. Completed practical work in ethical hacking, digital forensics, penetration testing, and AWS secure deployment.</p>
-          </article>
-        </div>
+        <details class="courses">
+          <summary>Short courses and job simulations (7)</summary>
+          <ul>
+            <li>CompTIA a+ Cyber (Coursera) · <a href="https://coursera.org/verify/FBFGGP5VB2VV" target="_blank" rel="noopener">verify</a></li>
+            <li>Windows Defender and Firewall for Beginners · <a href="https://coursera.org/verify/H8GM57R87CVS" target="_blank" rel="noopener">verify</a></li>
+            <li>Wireshark for Beginners: Capture Packets · <a href="https://coursera.org/verify/EDULQYP9DFE7" target="_blank" rel="noopener">verify</a></li>
+            <li>Analyze Network Traffic with TCPDump · <a href="https://coursera.org/verify/UFBWZA5WMYJU" target="_blank" rel="noopener">verify</a></li>
+            <li>Forage job simulation: Phishing simulation (Apr 2025)</li>
+            <li>Forage job simulation: Risk assessment (Apr 2025)</li>
+            <li>Forage job simulation: Identity and access management (Jun 2025)</li>
+          </ul>
+        </details>
       </div>
-      <div>
-        <h2>Professional certificates</h2>
-        <div class="timeline">
-          <article>
-            <h3>Google Cybersecurity Professional Certificate</h3>
-            <p>Security foundations, Linux, SQL, detection and response, and Python automation. <a href="https://coursera.org/verify/professional-cert/MGEFGHD22PJS" target="_blank" rel="noreferrer">Verify</a></p>
-          </article>
-          <article>
-            <h3>Microsoft Cybersecurity Analyst Professional Certificate</h3>
-            <p>Networking, cloud security, Microsoft security tools, and compliance. <a href="https://coursera.org/verify/professional-cert/TRVDNZ7C85RY" target="_blank" rel="noreferrer">Verify</a></p>
-          </article>
-<details class="development"><summary>Short courses and job simulations</summary><p>Additional learning activities, listed separately from professional certificates.</p>          <article>
-            <h3>CompTIA a+ Cyber (Coursera course)</h3>
-            <p>Coursera course authorized by CompTIA, focused on IT and cyber foundations relevant to junior support and security roles. <a href="https://coursera.org/verify/FBFGGP5VB2VV" target="_blank" rel="noreferrer">Verify</a></p>
-          </article>
-          <article>
-            <h3>Microsoft Windows Defender and Firewall for Beginners</h3>
-            <p>Guided project covering Windows Defender and firewall fundamentals for endpoint protection and defensive configuration. <a href="https://coursera.org/verify/H8GM57R87CVS" target="_blank" rel="noreferrer">Verify</a></p>
-          </article>
-          <article>
-            <h3>Wireshark for Beginners: Capture Packets</h3>
-            <p>Coursera project focused on packet capture basics and introductory network traffic analysis. <a href="https://coursera.org/verify/EDULQYP9DFE7" target="_blank" rel="noreferrer">Verify</a></p>
-          </article>
-          <article>
-            <h3>Analyze Network Traffic with TCPDump</h3>
-            <p>Coursera project covering safe command-line packet capture and network traffic review with TCPDump. <a href="https://coursera.org/verify/UFBWZA5WMYJU" target="_blank" rel="noreferrer">Verify</a></p>
-          </article>
-          <article>
-            <h3>Forage Cybersecurity Job Simulation - Phishing Simulation</h3>
-            <p>Completed practical tasks in designing a phishing email simulation and interpreting phishing simulation results. Issued April 2025.</p>
-          </article>
-          <article>
-            <h3>Forage Cybersecurity Job Simulation - Risk Assessment</h3>
-            <p>Completed practical tasks in APT breach impact analysis and cybersecurity risk assessment. Issued April 2025.</p>
-          </article>
-          <article>
-            <h3>Forage Cybersecurity Analyst Job Simulation - IAM</h3>
-            <p>Completed practical tasks in IAM fundamentals, IAM strategy assessment, custom IAM solutions, and platform integration. Issued June 2025.</p>
-          </article>
-</details>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="callout">
-      <h2>Contact</h2>
-      <p><strong>Seeking junior SOC and cyber security analyst opportunities in Crawley / London.</strong></p>
-      <p>Start with the three selected projects above. Contact me by email or LinkedIn to discuss a role.</p>
-      <p><strong>Email:</strong> <a href="mailto:Umargreat2004@gmail.com">Umargreat2004@gmail.com</a></p>
-      <p><strong>GitHub:</strong> <a href="https://github.com/Khanu123" target="_blank" rel="noreferrer">github.com/Khanu123</a></p>
-      <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/umar-khan-muhammad-0200b524a/" target="_blank" rel="noopener noreferrer">Connect with me on LinkedIn</a></p>
-      <p><strong>CV:</strong> <a href="assets/Umar_Khan_Cyber_Security_CV_Updated.pdf" target="_blank" rel="noreferrer">Download my cybersecurity CV</a></p>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap">
-      <p>Built by Umar Khan Muhammad. Defensive security, practical tooling, and clear reporting.</p>
     </div>
-  </footer>
+  </section>
+
+  <section id="contact" class="contact" aria-labelledby="contact-h">
+    <div>
+      <h2 id="contact-h">Let's talk</h2>
+      <p>I'm looking for a junior SOC or cyber security analyst role in Crawley or London. UK settled status, no sponsorship needed, and willing to undergo security clearance.</p>
+    </div>
+    <ul>
+      <li><span>Email</span><a href="mailto:Umargreat2004@gmail.com">Umargreat2004@gmail.com</a></li>
+      <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/umar-khan-muhammad-0200b524a/" target="_blank" rel="noopener">umar-khan-muhammad</a></li>
+      <li><span>GitHub</span><a href="https://github.com/Khanu123" target="_blank" rel="noopener">github.com/Khanu123</a></li>
+      <li><span>CV</span><a href="assets/Umar_Khan_Cyber_Security_CV_Updated.pdf" target="_blank" rel="noopener">Download (PDF)</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 Umar Khan Muhammad</p>
+</footer>
 </body>
 </html>

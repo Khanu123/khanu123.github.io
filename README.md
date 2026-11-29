@@ -1,25 +1,14 @@
-# Khanu123 Portfolio Site
+# khanu123.github.io
 
-Personal GitHub Pages site for presenting projects, technical learning, and cybersecurity portfolio work.
+Source for my cyber security portfolio: **https://khanu123.github.io**
 
-## Purpose
+| Page | What it is |
+|---|---|
+| `index.html` | Home: selected projects, skills with links to the work, experience, certificates, contact |
+| `investigations.html` | Walkthrough of three SOC investigation scenarios from the Sentinel SOC Dashboard |
+| `sentinel-soc-demo.html` | Example report produced by the Sentinel SOC Dashboard |
+| `assets/Umar_Khan_Cyber_Security_CV_Updated.pdf` | Current CV (web version, no phone number) |
 
-This repository hosts the public portfolio site at:
+Plain HTML and CSS, no build step and no JavaScript. Pages are served by GitHub Pages from `main`.
 
-```text
-https://khanu123.github.io
-```
-
-The site is intended to make the GitHub profile easier for employers and recruiters to understand by highlighting selected projects, technical interests, and contact links.
-
-## Suggested Sections
-
-- Featured cybersecurity projects
-- Python automation projects
-- About me
-- Skills and tools
-- Contact links
-
-## Portfolio Priorities
-
-The strongest projects to feature first are defensive cybersecurity tools, log analysis, safe vulnerability scanning, and clear write-ups that explain the problem, approach, and results.
+Project preview images in `images/projects/` are rendered from each project's real output.
