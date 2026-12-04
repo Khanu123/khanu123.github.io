@@ -72,6 +72,9 @@
     .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
     .projects .card { display: flex; flex-direction: column; }
     .projects img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 16px; background: #eef3f9; }
+    .projects .featured { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+    .projects .featured img { margin-bottom: 0; }
+    .projects .featured .body { display: flex; flex-direction: column; height: 100%; }
     .new { display: inline-block; background: #dcfce7; color: #166534; font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 999px; margin-left: 6px; vertical-align: 3px; }
     .tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 18px; padding: 0; list-style: none; }
     .tags li { background: #e0f2fe; color: #075985; padding: 3px 9px; border-radius: 999px; font-size: 12.5px; font-weight: 700; }
@@ -121,6 +124,7 @@
       nav { flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px 0 4px; }
       nav .links { gap: 16px; overflow-x: auto; max-width: 100%; white-space: nowrap; padding-bottom: 4px; }
       .projects, .more-grid, .skills { grid-template-columns: 1fr; }
+      .projects .featured { grid-template-columns: 1fr; gap: 16px; }
       .hero { padding-top: 20px; gap: 32px; }
       .hero-copy { font-size: 17px; }
       main.wrap { padding-top: 48px; }
@@ -166,6 +170,7 @@
           <li><b>4 investigations</b> of real recorded attack logs, written up as incident reports</li>
           <li><b>9 detection rules</b> tested against real attacks, converted to Splunk and KQL</li>
           <li><b>Phishing triage tool</b> with VirusTotal, AbuseIPDB and URLhaus</li>
+          <li><b>AI phishing agent</b> that can't be tricked by hidden prompt injection</li>
           <li>Full UK right to work · no sponsorship needed</li>
         </ul>
       </aside>
@@ -176,8 +181,20 @@
 <main id="main" class="wrap">
   <section id="projects" aria-labelledby="projects-h">
     <h2 id="projects-h">Selected work</h2>
-    <p class="lead">Four projects that show the day-to-day of a SOC analyst: investigating an alert, detecting the attack next time, and triaging reported phishing.</p>
+    <p class="lead">Five projects that show the day-to-day of a SOC analyst: investigating an alert, detecting the attack next time, and triaging reported phishing, including with an AI agent.</p>
     <div class="projects">
+      <article class="card featured">
+        <img src="images/projects/ai-phishing-analyst.jpg" alt="AI Phishing Analyst report: Phishing verdict, risk score 100, MITRE mapping and actions waiting for analyst approval" width="1455" height="818" loading="lazy">
+        <div class="body">
+          <h3>AI Phishing Analyst <span class="new">New</span></h3>
+          <p>An AI agent that investigates reported emails like a SOC analyst. It checks authentication, look-alike domains, links that lie about where they go, fake login pages hidden in attachments and pressure wording, then gives a verdict with evidence and ATT&amp;CK mapping. It also catches hidden instructions aimed at AI tools, and a policy layer stops a fooled AI from lowering the verdict below the evidence. Every action waits for a human to approve it.</p>
+          <ul class="tags"><li>AI agent</li><li>Prompt injection</li><li>Email security</li><li>Python</li><li>32 tests</li></ul>
+          <div class="card-links">
+            <a class="main" href="https://github.com/Khanu123/ai-phishing-analyst/blob/main/docs/example-report.md" target="_blank" rel="noopener">See an example report</a>
+            <a class="sub" href="https://github.com/Khanu123/ai-phishing-analyst" target="_blank" rel="noopener">View project</a>
+          </div>
+        </div>
+      </article>
       <article class="card">
         <img src="images/projects/threat-hunting-case-files.jpg" alt="Table of the four investigated cases with their ATT&amp;CK techniques and severity" width="1455" height="818" loading="lazy">
         <h3>Threat-Hunting Case Files <span class="new">New</span></h3>
