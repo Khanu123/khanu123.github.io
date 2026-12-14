@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Umar Khan Muhammad | Cyber Security Portfolio</title>
-  <meta name="description" content="Cyber Security graduate seeking an IT support or junior SOC analyst role. Threat hunting on real attack logs, tested Sigma detections for Splunk and Sentinel, and phishing triage automation.">
+  <meta name="description" content="Cyber Security graduate seeking a junior SOC analyst role. ADS-B aircraft spoofing detection, threat hunting on real attack logs, tested Sigma detections for Splunk and Sentinel, and phishing triage automation.">
   <link rel="canonical" href="https://khanu123.github.io/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://khanu123.github.io/">
   <meta property="og:title" content="Umar Khan Muhammad | Cyber Security Portfolio">
-  <meta property="og:description" content="Threat hunting on real attack logs, tested detections for Splunk and Sentinel, and phishing triage automation.">
+  <meta property="og:description" content="ADS-B aircraft spoofing detection, threat hunting on real attack logs, tested detections for Splunk and Sentinel, and phishing triage automation.">
   <meta property="og:image" content="https://khanu123.github.io/images/og-card.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -181,18 +181,28 @@
 <main id="main" class="wrap">
   <section id="projects" aria-labelledby="projects-h">
     <h2 id="projects-h">Selected work</h2>
-    <p class="lead">Five projects that show the day-to-day of a SOC analyst: investigating an alert, detecting the attack next time, and triaging reported phishing, including with an AI agent.</p>
+    <p class="lead">An aviation security tool that catches spoofed aircraft signals, plus projects that show the day-to-day of a SOC analyst: investigating an alert, detecting the attack next time, and triaging reported phishing, including with an AI agent.</p>
     <div class="projects">
       <article class="card featured">
-        <img src="images/projects/ai-phishing-analyst.jpg" alt="AI Phishing Analyst report: Phishing verdict, risk score 100, MITRE mapping and actions waiting for analyst approval" width="1455" height="818" loading="lazy">
+        <img src="images/projects/adsb-spoofing-detector.jpg" alt="Map of London airspace with a swarm of fake aircraft, a cloned identity and a teleporting plane flagged in red and orange; 95% of attacks detected" width="1455" height="818" loading="lazy">
         <div class="body">
-          <h3>AI Phishing Analyst <span class="new">New</span></h3>
-          <p>An AI agent that investigates reported emails like a SOC analyst. It checks authentication, look-alike domains, links that lie about where they go, fake login pages hidden in attachments and pressure wording, then gives a verdict with evidence and ATT&amp;CK mapping. It also catches hidden instructions aimed at AI tools, and a policy layer stops a fooled AI from lowering the verdict below the evidence. Every action waits for a human to approve it.</p>
-          <ul class="tags"><li>AI agent</li><li>Prompt injection</li><li>Email security</li><li>Python</li><li>32 tests</li></ul>
+          <h3>ADS-B Spoofing Detector <span class="new">New</span></h3>
+          <p>Aircraft broadcast their position over ADS-B with no authentication, so anyone with a cheap radio could fake one. This tool spots fake and tampered aircraft using a single receiver: ghost planes and swarms, teleporting positions, cloned identities, altitude tampering, replayed tracks and signals too far away to be physically received. Each aircraft gets a trust score and an incident report mapped to MITRE ATT&amp;CK for ICS. Tested on 20 simulated captures over London: 95% of 420 attacks caught, with 0% false alarms once local airfields are added. The one attack it misses, slow drift, is explained honestly.</p>
+          <ul class="tags"><li>Aviation security</li><li>Detection engineering</li><li>Python</li><li>ATT&amp;CK for ICS</li><li>27 tests</li></ul>
           <div class="card-links">
-            <a class="main" href="https://github.com/Khanu123/ai-phishing-analyst/blob/main/docs/example-report.md" target="_blank" rel="noopener">See an example report</a>
-            <a class="sub" href="https://github.com/Khanu123/ai-phishing-analyst" target="_blank" rel="noopener">View project</a>
+            <a class="main" href="https://github.com/Khanu123/adsb-spoofing-detector/blob/main/reports/report.md" target="_blank" rel="noopener">See the incident report</a>
+            <a class="sub" href="https://github.com/Khanu123/adsb-spoofing-detector" target="_blank" rel="noopener">View project</a>
           </div>
+        </div>
+      </article>
+      <article class="card">
+        <img src="images/projects/ai-phishing-analyst.jpg" alt="AI Phishing Analyst report: Phishing verdict, risk score 100, MITRE mapping and actions waiting for analyst approval" width="1455" height="818" loading="lazy">
+        <h3>AI Phishing Analyst <span class="new">New</span></h3>
+        <p>An AI agent that investigates reported emails like a SOC analyst: authentication, look-alike domains, deceptive links, fake login pages in attachments and pressure wording, with a verdict, evidence and ATT&amp;CK mapping. A policy layer stops hidden instructions from fooling it into lowering the verdict, and every action waits for human approval.</p>
+        <ul class="tags"><li>AI agent</li><li>Prompt injection</li><li>Email security</li><li>32 tests</li></ul>
+        <div class="card-links">
+          <a class="main" href="https://github.com/Khanu123/ai-phishing-analyst/blob/main/docs/example-report.md" target="_blank" rel="noopener">See an example report</a>
+          <a class="sub" href="https://github.com/Khanu123/ai-phishing-analyst" target="_blank" rel="noopener">View project</a>
         </div>
       </article>
       <article class="card">
@@ -225,21 +235,12 @@
           <a class="sub" href="https://github.com/Khanu123/phishing-triage-automation" target="_blank" rel="noopener">View project</a>
         </div>
       </article>
-      <article class="card">
-        <img src="https://raw.githubusercontent.com/Khanu123/sentinel-soc-dashboard/main/docs/screenshots/report-preview.png" alt="Sentinel SOC Dashboard report with prioritised alert cases" width="1455" height="818" loading="lazy">
-        <h3>Sentinel SOC Dashboard</h3>
-        <p>Groups raw alerts into prioritised cases with ATT&amp;CK context and a written report. The walkthrough shows three cases where the score alone gives the wrong answer, and how the evidence changes the decision.</p>
-        <ul class="tags"><li>Alert triage</li><li>Python</li><li>MITRE ATT&amp;CK</li><li>34 tests</li></ul>
-        <div class="card-links">
-          <a class="main" href="investigations.html">Investigation walkthrough</a>
-          <a class="sub" href="https://github.com/Khanu123/sentinel-soc-dashboard" target="_blank" rel="noopener">View project</a>
-        </div>
-      </article>
     </div>
 
     <details class="more">
-      <summary>More projects: detection labs, DevOps and my final-year project (4)</summary>
+      <summary>More projects: SOC dashboard, detection labs, DevOps and my final-year project (5)</summary>
       <div class="more-grid">
+        <article><h3><a href="https://github.com/Khanu123/sentinel-soc-dashboard" target="_blank" rel="noopener">Sentinel SOC Dashboard</a></h3><p>Groups raw alerts into prioritised cases with ATT&amp;CK context (34 tests). <a href="investigations.html">Read the investigation walkthrough</a>.</p></article>
         <article><h3><a href="https://github.com/Khanu123/splunk-detection-lab" target="_blank" rel="noopener">Splunk Detection Lab</a></h3><p>SPL detections for brute force, password spraying and unusual privileged logins, with an analyst playbook.</p></article>
         <article><h3><a href="https://github.com/Khanu123/microsoft-sentinel-siem-lab" target="_blank" rel="noopener">Microsoft Sentinel SIEM Lab</a></h3><p>KQL analytics, sample logs and an incident triage playbook for common SOC detections.</p></article>
         <article><h3><a href="https://github.com/Khanu123/insider-threat-detection-final-project" target="_blank" rel="noopener">Insider Threat Detection (final-year project)</a></h3><p>Isolation Forest and Random Forest on user activity, with a sample analyst report and ethics notes.</p></article>
